@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-deep: #F8FAFC; /* Softer, neutral Slate/Blue-gray background */
+  --color-brand-volt: #DC2626; /* Highly visible red alternative for clear highlights */
+  --color-brand-accent: #0F172A; /* Slate 900 for premium, high-readability text */
+  --color-surface: #FFFFFF; /* Pure clean white cards */
+  --color-border: #E2E8F0; /* Slate 200 for clean, highly visible borders */
+
+  --font-sans: "Arial", "Helvetica Neue", Helvetica, sans-serif;
+  --font-serif: "Arial", "Helvetica Neue", Helvetica, sans-serif;
+  --font-mono: "Arial", "Helvetica Neue", Helvetica, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-deep text-brand-accent selection:bg-brand-volt/10;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("https://images.unsplash.com/photo-1561181286-d3fee7d55364?q=80&w=1600&auto=format&fit=crop");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.16; /* Clean, beautifully visible faded florals - perfect for any monitor settings */
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  div.min-h-screen.bg-slate-50 {
+    background-color: transparent !important;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface border border-border shadow-sm;
+  }
+  
+  .btn-primary {
+    @apply bg-brand-accent text-white font-serif uppercase tracking-widest px-8 py-4 rounded-none 
+           transition-all hover:bg-brand-volt active:scale-95 disabled:opacity-50 text-[10px];
+  }
+
+  .nav-link {
+    @apply text-brand-accent/50 hover:text-brand-accent transition-colors px-3 py-2 text-[10px] font-black uppercase tracking-widest;
+  }
+
+  .nav-link-active {
+    @apply text-brand-accent border-b border-brand-volt;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(12, 12, 14, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(12, 12, 14, 0.2);
+}
