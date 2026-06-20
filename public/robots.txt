@@ -1,0 +1,18 @@
+# robots.txt generated for MUSETRAP CO.
+# Optimized for search engine indexers and AI crawlers
+
+User-agent: *
+Allow: /
+Allow: /faq
+Allow: /registry
+Allow: /sitemap
+Allow: /sitemap.xml
+Allow: /terms
+Allow: /privacy
+Disallow: /admin
+Disallow: /login
+Disallow: /*_verification
+Disallow: /api/
+
+# Sitemap location - pointing to the true static XML index
+Sitemap: https://musetrap.com/sitemap.xml
