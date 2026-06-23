@@ -5,6 +5,7 @@
 
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import DomainPortfolioPage from './pages/DomainPortfolioPage';
 import RegistryPage from './pages/RegistryPage';
 import FAQPage from './pages/FAQPage';
@@ -79,6 +80,7 @@ export default function App() {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="*" element={<DomainPortfolioPage />} />
       </Routes>
+      <Analytics />
     </Router>
   );
 }
